@@ -27,14 +27,27 @@ pub fn plateau_init()-> [[[i32;2]; 8]; 8]  {
     }
 
 pub fn afficher(plateau: &[[[i32; 2]; 8]; 8]) {
-    for ligne in plateau {
-        let mut texte = String::new();
-        for case in ligne {
-            texte.push(symbole(case[0], case[1]));
-            texte.push(' ');
+
+    println!("    a b c d e f g h");
+
+    for l in 0..8 {
+        print!("{} | ", 8-l);
+
+        for c in 0..8 {
+            let piece = plateau[l][c][0];
+
+            // À adapter selon tes constantes et ton affichage actuel
+            if piece == VIDE {
+                print!(". ");
+            } else {
+                print!("{} ", symbole(piece,plateau[l][c][1]));
+            }
         }
-        println!("{}", texte);
+
+        println!("| {}", 8-l);
     }
+
+    println!("    a b c d e f g h");
 }
 
 pub fn symbole(piece: i32, joueur: i32) -> char {
@@ -43,10 +56,21 @@ pub fn symbole(piece: i32, joueur: i32) -> char {
 }
 
 pub fn afficher_jouable(jouable: &[[bool; 8]; 8]) {
-    for ligne in jouable {
-        for b in ligne {
-            print!("{} ", if *b { 1 } else { 0 });
+    println!("    a b c d e f g h");
+
+    for l in 0..8 {
+        print!("{} | ", 8-l);
+
+        for c in 0..8 {
+            if jouable[l][c] {
+                print!("X ");
+            } else {
+                print!(". ");
+            }
         }
-        println!();
+
+        println!("| {}", 8-l);
     }
+
+    println!("    a b c d e f g h");
 }
