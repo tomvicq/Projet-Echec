@@ -71,7 +71,7 @@ fn main() {
     deplacement(&mut plateau, depart, arrivee);
     tour=tour+1;
 
-    println!("Le nombre de positions du plateau possibles au bout du tour {} est de {}", tour, &positions_possibles(&plateau_init(), 1, tour))
+    println!("Le nombre de positions du plateau possibles au bout du demi-coup n°{} est de {}", tour, &positions_possibles(&plateau_init(), 1, tour))
 
 }
 
